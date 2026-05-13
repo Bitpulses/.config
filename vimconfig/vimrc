@@ -1,47 +1,41 @@
-" Use ~/.vim/vimrc if exists
-"if filereadable(expand("~/.vim/vimrc"))
-"    source ~/.vim/vimrc
-"endif
-
-
+"@Minimal configure file of vim editor
+""@Filepath :~/.vim/vimrc
+"@Filename : vimrc
+""
 let mapleader=" "
 
+noremap <leader>ss :e ~/.vim/vimrc<CR>
+
 set nocompatible
+set mouse=""
 syntax on
-filetype on
 filetype plugin on
 filetype indent on
 filetype plugin indent on
 
-"Adjust the terminal color
+" Adjust the terminal color
 let &t_ut=''
 
 set encoding=utf-8
-
 set number
 set relativenumber
 set cursorline
-
-"set spell
-
 set ruler
 set showmode
 set showcmd
 set autoindent
 set smartindent
 set smarttab
-set expandtab
+"set expandtab
+set noexpandtab
 set shiftwidth=4
 set tabstop=4
 set softtabstop=4
-"set list  
 
 set scrolloff=5
-
 set laststatus=2
 set autochdir
-
-set wrap
+set nowrap
 set backspace=indent,eol,start
 
 set wildmenu
@@ -50,142 +44,116 @@ set incsearch
 exec "nohlsearch"
 set ignorecase
 set smartcase
+set lazyredraw
+set ttyfast
 
+" Paste
+"set paste
 
+" No fill blank tab
+" autocmd VimEnter * set paste
 
-"Setting the theme for vim
-"colorscheme murphy 
-"colorscheme pablo
-"colorscheme ron
-colorscheme slate
-"colorscheme snazzy
-"let g:SnazzyTransparent = 1
-"Rmap the key. 
+"No backup file
+set nobackup
+set noswapfile
+set nowritebackup
 
-hi CursorLine term=bold cterm=bold ctermbg=234
-
+"hi CursorLine term=bold cterm=bold ctermbg=235
+"hi CursorLine term=bold cterm=bold ctermbg=232
+hi CursorLine term=bold cterm=bold ctermbg=232 ctermfg=40
+"hi CursorLine term=bold cterm=bold ctermbg=232
 map s <nop>
 map S :w<CR>
 map Q :q<CR>
 map R :source $MYVIMRC<CR>
 
-map sr :set splitright<CR>:vsplit<CR>
-map sl :set nosplitright<CR>:vsplit<CR>
-map su :set nosplitbelow<CR>:split<CR>
-map sd :set splitbelow<CR>:split<CR>
-map sv <C-w>t<C-w>H
-map sh <C-w>t<C-w>K
-
-"map <up> :res +5<CR>
-"map <down> :res -5<CR>
-"map <left> :vertival resize-5<CR>
-"map <right> :vertival resize+5<CR>
-
-
-map <LEADER>l <C-w>l
-map <LEADER>k <C-w>k
-map <LEADER>h <C-w>h
-map <LEADER>j <C-w>j
-
-map tu :tabe<CR>
-map tn :-tabnext<CR>
-map tp :+tabnext<CR>
-
-noremap J 5j
-noremap K 5k
-noremap = nzz
-noremap - Nzz
+noremap J 10j
+noremap K 10k
 noremap <LEADER><CR> :nohlsearch<CR>
 
-noremap <Up> <Nop>
-noremap <Down> <Nop>
-noremap <Left> <Nop>
-noremap <Right> <Nop>
+"hi MatchParen
+hi MatchParen ctermbg=Darkgrey guibg=Darkgrey
+highlight Search ctermbg=yellow ctermbg=red guibg=Darkgrey
 
-"<<<<<NerdTree Config
-map tt :NERDTreeToggle<CR>
+" " Status Bar
+" set laststatus=2
+" hi statusline guibg=Green ctermfg=8 guifg=White ctermbg=15
+" set statusline=\ @Vimstattusbar "
+" set statusline+=\ \|\|\ [FileName:\ %f]
+" set statusline+=%=
+" set statusline+=\ %y
+" set statusline+=\ %{&fileencoding?&fileencoding:&encoding}
+" set statusline+=\[%{&fileformat}\]
+" set statusline+=\ %p%%
+" set statusline+=\ [%l:%c]
 
-">>>>>NerdTree Config
+" Reopen the last edited position in files
+if has("autocmd")
+    autocmd BufReadPost *
+        \ if line("'\"") > 1 && line("'\"") <= line("$") |
+    \   exe "normal! g`\"" |
+    \ endif
+endif
 
-"<<<<<YouCompleteME Config
-let g:ycm_global_ycm_extra_conf = "~/.vim/bundle/YouCompleteMe/cpp/ycm/.ycm_extra_conf.py"
-let g:ycm_key_invoke_completion = ''
-let g:ycm_min_num_identifier_candidate_chars = 2
-let g:ycm_goto_buffer_command = 'horizontal-split'
-let g:ycm_seed_identifiers_with_syntax=1
-map <F2> :YcmCompleter GoTo<CR>
-let g:ycm_error_symbol = '>>'
-let g:ycm_warning_symbol = '>*'
-">>>>>YouCompleteME Config
+" Smart Paste
+let &t_SI .= "\<Esc>[?2004h"
+let &t_EI .= "\<Esc>[?2004l"
+inoremap <special> <expr> <Esc>[200~ XTermPasteBegin()
+function! XTermPasteBegin()
+        set pastetoggle=<Esc>[201~
+        set paste
+        return ""
+endfunction
 
+" OPEN TERMINAL
+command! TERMINAL botright 15split | term
+nnoremap <leader>tt :TERMINAL<CR>
 
-"<<<<<ale config
-let b:ale_linters = ['pylint']
-let b:ale_fixers = ['autopep8', 'yapf']
-">>>>>ale config
+"""Pluging
+call plug#begin()
 
-"<<<<<Goyo
-map <LEADER>gy :Goyo<CR>
-">>>>>Goyo
+" List your plugins here
+Plug 'snakemake/snakemake', {'rtp': 'misc/vim'}
 
-"<<<<<indentLine config
-let g:indentLine_char='¦'
-let g:indentLine_enabled = 1
-let g:indentLine_color_term = 239
-"let g:indentLine_bgcolor_term = 202
-"let g:indentLine_bgcolor_gui = '#FF5F00'
-"let g:indentLine_setConceal = 0
-"let g:indentLine_setColors = 0
-let g:indentLine_defaultGroup = 'SpecialKey'
-">>>>>indentLine config
+" Vim-sneak
+" Plug 'justinmk/vim-sneak'
 
-"<<<<<vim-autoformat config
-" Push the F6 button to auto format.
-nnoremap <F6> :Autoformat<CR> " Push the F6 button to auto format.
-let g:autoformat_autoindent = 0
-let g:autoformat_retab = 0
-let g:autoformat_remove_triling_soace = 0
-">>>>>vim-autoformat config
+" vim-esaymotion
+Plug 'easymotion/vim-easymotion'
+nmap s <Plug>(easymotion-s2)
+nmap t <Plug>(easymotion-t2)
 
+" vim startify
+Plug 'mhinz/vim-startify'
 
-"<<<<<vim-rainbow config
-let g:rainbow_active = 1 "0 if you want to enable it later via :RainbowToggle
-"let g:rainbow_conf = {
-"    \   'guifgs': ['royalblue3', 'darkorange3', 'seagreen3', 'firebrick'],
-"    \   'ctermfgs': ['lightblue', 'lightyellow', 'lightcyan', 'lightmagenta'],
-"    \   'operators': '_,_',
-"    \   'parentheses': ['start=/(/ end=/)/ fold', 'start=/\[/ end=/\]/ fold', 'start=/{/ end=/}/ fold'],
-"    \   'separately': {
-"    \       '*': {},
-"    \       'tex': {
-"    \           'parentheses': ['start=/(/ end=/)/', 'start=/\[/ end=/\]/'],
-"    \       },
-"    \       'lisp': {
-"    \           'guifgs': ['royalblue3', 'darkorange3', 'seagreen3', 'firebrick', 'darkorchid3'],
-"    \       },
-"    \       'vim': {
-"    \           'parentheses': ['start=/(/ end=/)/', 'start=/\[/ end=/\]/', 'start=/{/ end=/}/ fold', 'start=/(/ end=/)/ containedin=vimFuncBody', 'start=/\[/ end=/\]/ containedin=vimFuncBody', 'start=/{/ end=/}/ fold containedin=vimFuncBody'],
-"    \       },
-"    \       'html': {
-"    \           'parentheses': ['start=/\v\<((area|base|br|col|embed|hr|img|input|keygen|link|menuitem|meta|param|source|track|wbr)[ >])@!\z([-_:a-zA-Z0-9]+)(\s+[-_:a-zA-Z0-9]+(\=("[^"]*"|'."'".'[^'."'".']*'."'".'|[^ '."'".'"><=`]*))?)*\>/ end=#</\z1># fold'],
-"    \       },
-"    \       'css': 0,
-"    \   }
-"    \}
-">>>>>vim-rainbow config
-
-"Plug Install List
-call plug#begin('~/.vim/plugged')
-
-Plug 'vim-airline/vim-airline'
-Plug 'connorholyday/vim-snazzy'
+" Nerdtree
 Plug 'preservim/nerdtree'
-Plug 'ycm-core/YouCompleteMe'
-Plug 'dense-analysis/ale'
-Plug 'junegunn/goyo.vim'
-Plug 'Yggdroot/indentLine'
-Plug 'Chiel92/vim-autoformat'
-Plug 'luochen1990/rainbow'
+" Start NERDTree and leave the cursor in it.
+" autocmd VimEnter * NERDTree
+nnoremap <C-n> :NERDTreeToggle<CR>
+
+nnoremap <F3> :NERDTreeFind<CR>
+
+" vim-devicons
+Plug 'ryanoasis/vim-devicons'
+
+" vimi airline
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#formatter = 'default'
+let g:airline_section_b = '%{strftime("%c")}'
+let g:airline_section_y = 'BN: %{bufnr("%")}'
+let g:airline_powerline_fonts = 1
+
+let g:airline_theme='tomorrow'
+
+set laststatus=2
+let g:airline#extensions#whitespace#enabled = 0
+
+nnoremap <Tab> :bnext<CR>
+nnoremap <S-Tab> :bprevious<CR>
 
 call plug#end()
 
+set nofoldenable
