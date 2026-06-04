@@ -1,2 +1,2 @@
 # .config
-Some configuration files about Arch Linux and i3-wm!
+Some configuration files about Arch Linux, vim, emacs and i3-wm!
